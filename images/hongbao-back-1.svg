@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 240" width="300" height="240" role="img" aria-label="平安签笺纸插画·竹枝平安扣">
+  <defs>
+    <linearGradient id="pp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff8ea"/><stop offset="1" stop-color="#f2e2c4"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="240" fill="url(#pp)"/>
+  <rect x="7" y="7" width="286" height="226" rx="6" fill="none" stroke="#d6bd90" stroke-width="1.5"/>
+  <rect x="13" y="13" width="274" height="214" rx="3" fill="none" stroke="#e6d5b2" stroke-width=".7"/>
+  <circle cx="150" cy="120" r="84" fill="#fffdf7" opacity=".82"/>
+  <circle cx="150" cy="120" r="83" fill="none" stroke="#e3d0ab" stroke-width=".7"/>
+  <g fill="none" stroke="#c9b389" stroke-width="1" opacity=".6">
+    <path d="M7 30 q12 -10 24 0 M269 30 q12 -10 24 0 M7 210 q12 10 24 0 M269 210 q12 10 24 0"/>
+  </g>
+  <!-- 左下竹枝 -->
+  <g fill="none" stroke="#3f7a58" stroke-width="2" stroke-linecap="round" opacity=".85">
+    <path d="M18 224 q16 -40 34 -62 M40 178 q4 -22 2 -38"/>
+    <path d="M52 162 l12 -11 M44 188 l-13 -8 M42 140 q16 -6 24 -18"/>
+  </g>
+  <g fill="#4f8b63" opacity=".72">
+    <ellipse cx="66" cy="148" rx="10" ry="3" transform="rotate(-36 66 148)"/>
+    <ellipse cx="29" cy="178" rx="9" ry="2.8" transform="rotate(28 29 178)"/>
+    <ellipse cx="66" cy="120" rx="9" ry="2.8" transform="rotate(-38 66 120)"/>
+    <ellipse cx="24" cy="204" rx="8" ry="2.6" transform="rotate(30 24 204)"/>
+  </g>
+  <!-- 右上平安扣 -->
+  <g fill="none" stroke="#a9782f" stroke-width="3" opacity=".75">
+    <circle cx="256" cy="52" r="19"/>
+  </g>
+  <circle cx="256" cy="52" r="11" fill="none" stroke="#c39a44" stroke-width="1.2" opacity=".8"/>
+  <g stroke="#b03426" stroke-width="1.2" opacity=".65">
+    <path d="M244 52 q12 -9 24 0" fill="none"/>
+  </g>
+  <rect x="232" y="196" width="20" height="20" rx="2" fill="none" stroke="#b03426" stroke-width="1.4" opacity=".7"/>
+  <text x="242" y="211" text-anchor="middle" font-size="12" fill="#b03426" font-family="SimSun, serif" opacity=".8">安</text>
+</svg>

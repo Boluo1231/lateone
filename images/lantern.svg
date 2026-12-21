@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 170" role="img" aria-label="春节灯笼">
+  <g fill="none" stroke="#b03426" stroke-width="2.4" stroke-linecap="round">
+    <path d="M60 4 v18"/><path d="M46 22 h28"/>
+    <ellipse cx="60" cy="76" rx="36" ry="46" fill="#b03426" stroke="#8e281d"/>
+    <path d="M60 30 v92 M40 34 q-14 42 0 84 M80 34 q14 42 0 84" stroke="#f2c46b" stroke-width="1.4" opacity=".85"/>
+    <path d="M30 122 h60" stroke="#b03426"/><path d="M44 126 v10 M60 126 v14 M76 126 v10" stroke="#c39a44" stroke-width="2"/>
+  </g>
+  <ellipse cx="60" cy="76" rx="36" ry="46" fill="none" stroke="#f2c46b" stroke-width="1.2" opacity=".55"/>
+  <text x="60" y="86" text-anchor="middle" font-size="26" font-family="SimSun, serif" fill="#f6e9cf">福</text>
+</svg>

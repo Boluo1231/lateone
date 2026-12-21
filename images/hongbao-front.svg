@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 240" width="300" height="240" role="img" aria-label="红包封面装饰图">
+  <defs>
+    <linearGradient id="rb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c8472f"/><stop offset="1" stop-color="#8b2018"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#f6d78e" stop-opacity=".40"/><stop offset="1" stop-color="#f6d78e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gd" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#efd08b"/><stop offset="1" stop-color="#b8892f"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="240" fill="url(#rb)"/>
+  <rect x="7" y="7" width="286" height="226" rx="7" fill="none" stroke="url(#gd)" stroke-width="1.8" opacity=".85"/>
+  <rect x="13" y="13" width="274" height="214" rx="4" fill="none" stroke="#f2dca6" stroke-width=".7" opacity=".38"/>
+  <path d="M0 0 H300 V30 Q150 70 0 30 Z" fill="#a52c20" opacity=".5"/>
+  <path d="M0 30 Q150 70 300 30" fill="none" stroke="url(#gd)" stroke-width="1.5" opacity=".8"/>
+  <circle cx="150" cy="128" r="96" fill="url(#glow)"/>
+  <g fill="#f2dca6" opacity=".92">
+    <path d="M40 30 v11" stroke="#f2dca6" stroke-width="1.4"/>
+    <ellipse cx="40" cy="61" rx="16" ry="20"/>
+    <path d="M40 41 v40 M30 45 q-5 16 0 32 M50 45 q5 16 0 32" fill="none" stroke="#8b2018" stroke-width=".9" opacity=".55"/>
+    <path d="M32 81 h16 M36 81 v10 M44 81 v10" fill="none" stroke="#f2dca6" stroke-width="1.3"/>
+    <path d="M260 30 v11" stroke="#f2dca6" stroke-width="1.4"/>
+    <ellipse cx="260" cy="61" rx="16" ry="20"/>
+    <path d="M260 41 v40 M250 45 q-5 16 0 32 M270 45 q5 16 0 32" fill="none" stroke="#8b2018" stroke-width=".9" opacity=".55"/>
+    <path d="M252 81 h16 M256 81 v10 M264 81 v10" fill="none" stroke="#f2dca6" stroke-width="1.3"/>
+  </g>
+  <g fill="none" stroke="#f2dca6" stroke-width="1.1" opacity=".5">
+    <path d="M0 232 q44 -20 78 -32 q22 -8 40 -28"/>
+    <path d="M300 232 q-44 -20 -78 -32 q-22 -8 -40 -28"/>
+    <path d="M14 122 q12 -10 24 0 q10 -8 20 0"/>
+    <path d="M242 122 q12 -10 24 0 q10 -8 20 0"/>
+  </g>
+  <g fill="#f6dc9e" opacity=".78">
+    <circle cx="68" cy="200" r="3.1"/><circle cx="84" cy="191" r="2.4"/><circle cx="98" cy="180" r="2.2"/>
+    <circle cx="232" cy="200" r="3.1"/><circle cx="216" cy="191" r="2.4"/><circle cx="202" cy="180" r="2.2"/>
+  </g>
+  <g fill="#f6dc9e" opacity=".42">
+    <circle cx="96" cy="96" r="1.5"/><circle cx="112" cy="112" r="1.2"/><circle cx="204" cy="96" r="1.5"/>
+    <circle cx="188" cy="110" r="1.2"/><circle cx="128" cy="196" r="1.3"/><circle cx="172" cy="196" r="1.3"/>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 120" role="img" aria-label="端午龙舟">
+  <g fill="none" stroke="#3f7a58" stroke-width="2" stroke-linecap="round">
+    <path d="M14 78 q18 26 96 26 q78 0 96 -26" fill="#e8f2e9"/>
+    <path d="M14 78 q18 26 96 26 q78 0 96 -26" stroke="#2f5e43" stroke-width="2.6"/>
+    <path d="M20 78 q-8 -14 2 -24 q8 -8 16 -2" fill="#c39a44" stroke="#a9782f"/>
+    <path d="M200 78 l10 -16" stroke="#a9782f" stroke-width="3"/>
+    <path d="M60 78 v-22 M96 78 v-26 M132 78 v-22" stroke="#a9782f" stroke-width="1.6"/>
+  </g>
+  <g fill="#b03426">
+    <circle cx="60" cy="52" r="5"/><circle cx="96" cy="48" r="5"/><circle cx="132" cy="52" r="5"/>
+  </g>
+  <g fill="none" stroke="#3f7a58" stroke-width="1.4" opacity=".55">
+    <path d="M0 106 q28 -8 56 0 q28 8 56 0 q28 -8 56 0 q28 8 56 0"/>
+    <path d="M0 114 q28 -8 56 0 q28 8 56 0 q28 -8 56 0 q28 8 56 0"/>
+  </g>
+</svg>

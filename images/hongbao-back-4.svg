@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 240" width="300" height="240" role="img" aria-label="如愿签笺纸插画·梅枝喜鹊">
+  <defs>
+    <linearGradient id="pp4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff8ea"/><stop offset="1" stop-color="#f2e2c4"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="240" fill="url(#pp4)"/>
+  <rect x="7" y="7" width="286" height="226" rx="6" fill="none" stroke="#d6bd90" stroke-width="1.5"/>
+  <rect x="13" y="13" width="274" height="214" rx="3" fill="none" stroke="#e6d5b2" stroke-width=".7"/>
+  <circle cx="150" cy="120" r="84" fill="#fffdf7" opacity=".82"/>
+  <circle cx="150" cy="120" r="83" fill="none" stroke="#e3d0ab" stroke-width=".7"/>
+  <!-- 右上梅枝 -->
+  <g fill="none" stroke="#6b4a34" stroke-width="2.2" stroke-linecap="round" opacity=".85">
+    <path d="M292 16 q-28 18 -44 44 q-10 16 -30 22"/>
+    <path d="M258 48 q-4 -16 2 -28 M236 70 q-14 -4 -22 -16"/>
+  </g>
+  <g fill="#b03426" opacity=".85">
+    <circle cx="260" cy="24" r="4"/><circle cx="272" cy="34" r="3.4"/><circle cx="246" cy="44" r="3.6"/>
+    <circle cx="216" cy="54" r="3.2"/><circle cx="228" cy="76" r="3.6"/><circle cx="282" cy="28" r="2.8"/>
+  </g>
+  <g fill="#f6dc9e" opacity=".9">
+    <circle cx="260" cy="24" r="1.3"/><circle cx="246" cy="44" r="1.2"/><circle cx="228" cy="76" r="1.2"/>
+  </g>
+  <!-- 左下飞鸟 -->
+  <g fill="none" stroke="#3f5f78" stroke-width="1.6" stroke-linecap="round" opacity=".72">
+    <path d="M22 190 q9 -8 18 0 q9 -8 18 0"/>
+    <path d="M52 176 q7 -6 14 0 q7 -6 14 0"/>
+  </g>
+  <g fill="none" stroke="#9a8a68" stroke-width="1" opacity=".5">
+    <path d="M12 218 q22 -8 44 0 q22 8 44 0"/>
+  </g>
+  <rect x="232" y="176" width="20" height="20" rx="2" fill="none" stroke="#b03426" stroke-width="1.4" opacity=".7"/>
+  <text x="242" y="191" text-anchor="middle" font-size="12" fill="#b03426" font-family="SimSun, serif" opacity=".8">愿</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 240" width="300" height="240" role="img" aria-label="团圆签笺纸插画·圆月双灯">
+  <defs>
+    <linearGradient id="pp2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff8ea"/><stop offset="1" stop-color="#f2e2c4"/>
+    </linearGradient>
+    <radialGradient id="mh"><stop offset="0" stop-color="#f3e2b4" stop-opacity=".75"/><stop offset="1" stop-color="#f3e2b4" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="300" height="240" fill="url(#pp2)"/>
+  <rect x="7" y="7" width="286" height="226" rx="6" fill="none" stroke="#d6bd90" stroke-width="1.5"/>
+  <rect x="13" y="13" width="274" height="214" rx="3" fill="none" stroke="#e6d5b2" stroke-width=".7"/>
+  <circle cx="150" cy="120" r="84" fill="#fffdf7" opacity=".82"/>
+  <circle cx="150" cy="120" r="83" fill="none" stroke="#e3d0ab" stroke-width=".7"/>
+  <!-- 右上圆月 -->
+  <circle cx="252" cy="50" r="36" fill="url(#mh)"/>
+  <circle cx="252" cy="50" r="22" fill="#f6e9c8" stroke="#e0c88f" stroke-width="1"/>
+  <circle cx="245" cy="44" r="5" fill="#ead9ae" opacity=".7"/>
+  <circle cx="258" cy="55" r="3.6" fill="#ead9ae" opacity=".6"/>
+  <!-- 左右灯笼 -->
+  <g fill="#b03426" opacity=".82">
+    <path d="M34 26 v10" stroke="#b8892f" stroke-width="1.4"/>
+    <ellipse cx="34" cy="56" rx="13" ry="17"/>
+    <path d="M30 73 h8 M32 73 v9 M36 73 v9" fill="none" stroke="#b8892f" stroke-width="1.2"/>
+    <path d="M266 26 v10" stroke="#b8892f" stroke-width="1.4"/>
+    <ellipse cx="266" cy="56" rx="13" ry="17"/>
+    <path d="M262 73 h8 M264 73 v9 M268 73 v9" fill="none" stroke="#b8892f" stroke-width="1.2"/>
+  </g>
+  <g fill="none" stroke="#f2dcab" stroke-width=".8" opacity=".75">
+    <path d="M34 39 v34 M266 39 v34"/>
+  </g>
+  <!-- 底部水波与桂影 -->
+  <g fill="none" stroke="#9a8a68" stroke-width="1.1" opacity=".5">
+    <path d="M14 212 q22 -9 44 0 q22 9 44 0 q22 -9 44 0 q22 9 44 0 q22 -9 44 0 q22 9 44 0"/>
+    <path d="M14 222 q22 -9 44 0 q22 9 44 0 q22 -9 44 0 q22 9 44 0 q22 -9 44 0 q22 9 44 0"/>
+  </g>
+  <g fill="#c39a44" opacity=".8">
+    <circle cx="72" cy="200" r="2.4"/><circle cx="84" cy="194" r="2"/><circle cx="216" cy="200" r="2.4"/>
+    <circle cx="228" cy="194" r="2"/><circle cx="150" cy="202" r="2.2"/>
+  </g>
+  <rect x="232" y="176" width="20" height="20" rx="2" fill="none" stroke="#b03426" stroke-width="1.4" opacity=".7"/>
+  <text x="242" y="191" text-anchor="middle" font-size="12" fill="#b03426" font-family="SimSun, serif" opacity=".8">圆</text>
+</svg>

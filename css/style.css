@@ -1,0 +1,50 @@
+/* ============================================================
+   中华传统节日科普 · 站点级共享样式表
+   文件：css/style.css
+   ------------------------------------------------------------
+   四个页面 index.html / spring.html / midautumn.html /
+   dragonboat.html 统一通过 <link> 引用本文件。
+   分工：本文件负责「全站一致」的部分——配色变量基线、
+   基础排版、键盘可访问性、减弱动态效果与打印适配；
+   各页面 <style> 内保留该页专属的主题皮肤与模块样式。
+   纯原生 CSS，无任何第三方框架。
+   ============================================================ */
+
+/* 一、全站配色基线（与各页内联变量同值，便于统一维护） */
+:root{
+  --paper:#f4f1e8;        /* 宣纸 */
+  --paper-2:#fffdf7;      /* 亮纸 */
+  --ink:#1c1c19;          /* 墨 */
+  --ink-2:#454137;
+  --ink-3:#857f71;
+  --line:#d5cfbd;
+  --cinnabar:#b03426;     /* 朱砂 */
+  --indigo:#3f5f78;       /* 青黛 */
+  --celadon:#3f7a58;      /* 青绿 */
+  --ochre:#a9782f;        /* 赭石 */
+  --gold:#c39a44;         /* 藤黄 */
+  --night:#1c2a2d;        /* 深墨夜 */
+}
+
+/* 二、基础排版与媒体元素 */
+html{
+  -webkit-text-size-adjust:100%;
+  scroll-behavior:smooth;
+}
+img, video, audio{ max-width:100%; }
+
+/* 三、全站统一的文本选区与键盘焦点样式（可访问性） */
+::selection{ background:var(--cinnabar); color:#fffdf7; }
+:focus-visible{ outline:2px solid var(--cinnabar); outline-offset:3px; }
+
+/* 四、尊重系统「减少动态效果」偏好：关闭平滑滚动与飘落类装饰 */
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  .confetti, .fw-canvas, .fwflash{ display:none !important; }
+}
+
+/* 五、打印适配：去掉导航、爆竹挂件、烟花画布等非正文元素 */
+@media print{
+  .nav, .fcracker, .fw-canvas, .fwflash, .toast{ display:none !important; }
+  body{ background:#fff; }
+}

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="中秋圆月">
+  <defs>
+    <radialGradient id="halo"><stop offset="0" stop-color="#f6e6bb" stop-opacity=".55"/><stop offset="1" stop-color="#f6e6bb" stop-opacity="0"/></radialGradient>
+  </defs>
+  <circle cx="80" cy="80" r="76" fill="url(#halo)"/>
+  <circle cx="80" cy="80" r="52" fill="#f7ecd0" stroke="#e6d5a9" stroke-width="1.2"/>
+  <circle cx="66" cy="66" r="10" fill="#eadfc0" opacity=".6"/>
+  <circle cx="96" cy="92" r="7" fill="#eadfc0" opacity=".5"/>
+  <circle cx="90" cy="58" r="4" fill="#eadfc0" opacity=".45"/>
+  <g fill="none" stroke="#3f5f78" stroke-width="1.6" opacity=".8">
+    <path d="M22 132 q26 -18 44 -10 q18 8 40 -2 q18 -8 32 2"/>
+    <path d="M30 140 q24 -12 40 -6"/>
+  </g>
+  <g fill="#c39a44" opacity=".9">
+    <circle cx="108" cy="120" r="2.6"/><circle cx="116" cy="114" r="2"/><circle cx="100" cy="126" r="2.2"/>
+  </g>
+</svg>

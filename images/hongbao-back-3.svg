@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 240" width="300" height="240" role="img" aria-label="前程签笺纸插画·锦鲤跃浪">
+  <defs>
+    <linearGradient id="pp3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff8ea"/><stop offset="1" stop-color="#f2e2c4"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="240" fill="url(#pp3)"/>
+  <rect x="7" y="7" width="286" height="226" rx="6" fill="none" stroke="#d6bd90" stroke-width="1.5"/>
+  <rect x="13" y="13" width="274" height="214" rx="3" fill="none" stroke="#e6d5b2" stroke-width=".7"/>
+  <circle cx="150" cy="120" r="84" fill="#fffdf7" opacity=".82"/>
+  <circle cx="150" cy="120" r="83" fill="none" stroke="#e3d0ab" stroke-width=".7"/>
+  <!-- 右上锦鲤 -->
+  <g transform="translate(238 34) rotate(18)">
+    <path d="M0 0 q16 -14 34 -6 q14 6 20 0 q-6 12 -20 14 q-18 4 -34 -8 Z" fill="#c24a2c" opacity=".88"/>
+    <path d="M34 -6 q6 -12 14 -12 q-2 10 -8 16" fill="#e07a4a" opacity=".85"/>
+    <path d="M0 0 q-10 -8 -14 -2 q6 8 14 6" fill="#e07a4a" opacity=".85"/>
+    <circle cx="12" cy="-1" r="2" fill="#fff8ea"/>
+    <path d="M18 -3 q10 -4 20 0" fill="none" stroke="#fff0d6" stroke-width="1" opacity=".7"/>
+  </g>
+  <g fill="none" stroke="#3f5f78" stroke-width="1.3" opacity=".55">
+    <path d="M218 78 q16 -10 32 0 q16 10 32 0"/>
+    <path d="M214 88 q16 -10 32 0 q16 10 32 0"/>
+  </g>
+  <!-- 左下浪纹 -->
+  <g fill="none" stroke="#4f7f92" stroke-width="1.6" opacity=".65">
+    <path d="M12 214 q18 -16 36 0 q18 16 36 0"/>
+    <path d="M12 226 q18 -16 36 0 q18 16 36 0"/>
+    <path d="M52 202 q10 -10 20 0"/>
+  </g>
+  <g fill="#3f5f78" opacity=".5">
+    <circle cx="30" cy="190" r="1.8"/><circle cx="66" cy="184" r="1.5"/><circle cx="48" cy="176" r="1.4"/>
+  </g>
+  <!-- 云纹 -->
+  <g fill="none" stroke="#c9b389" stroke-width="1" opacity=".6">
+    <path d="M8 40 q12 -10 24 0 q10 -8 20 0"/>
+    <path d="M248 204 q12 -10 24 0 q10 -8 20 0"/>
+  </g>
+  <rect x="232" y="176" width="20" height="20" rx="2" fill="none" stroke="#b03426" stroke-width="1.4" opacity=".7"/>
+  <text x="242" y="191" text-anchor="middle" font-size="12" fill="#b03426" font-family="SimSun, serif" opacity=".8">程</text>
+</svg>

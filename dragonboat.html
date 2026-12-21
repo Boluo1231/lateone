@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>端午 · 中华传统节日科普</title>
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="stylesheet" href="css/style.css">
+<style>
+:root{
+  --paper:#eef3ec;
+  --paper-2:#fbfcf7;
+  --paper-warm:#e3ece2;
+  --ink:#18241d;
+  --ink-2:#384a3e;
+  --ink-3:#748678;
+  --ink-4:#a8b7a8;
+  --line:#cad9c9;
+  --line-soft:#e1ebe0;
+  --jade:#2f6a4e;
+  --jade-2:#478a67;
+  --jade-soft:#dcebe0;
+  --night:#0e2419;
+  --night-2:#1b3f2c;
+  --cinnabar:#b23a26;
+  --cinnabar-2:#d1604a;
+  --gold:#c39a44;
+  --gold-2:#e2c17c;
+  --bamboo:#7fa863;
+  --night-txt:#f3f6ea;
+  --night-3:#a8c9b1;
+  --deep-line:rgba(226,240,226,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  color:var(--ink-2);background:var(--paper);line-height:1.85;
+  -webkit-font-smoothing:antialiased;position:relative;
+}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:9998;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9997;
+  background:radial-gradient(ellipse at 50% 38%,transparent 55%,rgba(22,60,40,.075) 100%);}
+h1,h2,h3,.serif{font-family:"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif;font-weight:400}
+.kai{font-family:"Kaiti SC","KaiTi","STKaiti","SimSun",serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1060px;margin:0 auto;padding:0 32px}
+header,main,footer{position:relative;z-index:1}
+
+/* 顶线 + 刻度 */
+.topline{height:5px;background:linear-gradient(90deg,var(--night) 0%,var(--jade) 24%,var(--cinnabar) 50%,var(--jade-2) 76%,var(--night) 100%);opacity:.94}
+.ticks{height:10px;background:var(--paper-2);border-bottom:1px solid var(--line-soft);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.ticks i{display:block;width:1px;height:4px;background:var(--line);margin:0 13px}
+.ticks i.major{height:9px;background:var(--gold);opacity:.85}
+
+/* 导航（与全站统一） */
+.nav{border-bottom:1px solid var(--line);background:rgba(251,252,247,.95);position:sticky;top:0;z-index:30;backdrop-filter:blur(8px)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:78px;gap:20px}
+.brand{display:flex;align-items:center;gap:13px;font-size:17px;letter-spacing:5px;color:var(--ink)}
+.brand .seal{width:32px;height:32px;background:var(--cinnabar);color:#fffbf2;display:flex;align-items:center;justify-content:center;font-size:16px;letter-spacing:0;position:relative}
+.brand .seal::after{content:"";position:absolute;inset:3px;border:1px solid rgba(255,251,242,.55)}
+.brand .sub{font-size:10px;letter-spacing:3px;color:var(--ink-4);border-left:1px solid var(--line);padding-left:13px;margin-left:2px}
+.nav ul{display:flex;list-style:none;gap:4px}
+.nav ul a{display:block;padding:10px 18px;font-size:14px;letter-spacing:3px;color:var(--ink-3);position:relative;transition:color .25s}
+.nav ul a::after{content:"";position:absolute;left:18px;right:18px;bottom:5px;height:2px;background:var(--jade);transform:scaleX(0);transform-origin:left;transition:transform .32s}
+.nav ul a:hover{color:var(--ink)}
+.nav ul a:hover::after{transform:scaleX(1)}
+.nav ul a.on{color:var(--ink)}
+.nav ul a.on::after{transform:scaleX(1)}
+.nav ul a.on::before{content:"";position:absolute;left:7px;top:17px;width:5px;height:5px;background:var(--cinnabar);transform:rotate(45deg)}
+
+/* 右侧边款 */
+.edge{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:12;writing-mode:vertical-rl;display:flex;align-items:center;gap:16px;opacity:.75;pointer-events:none;font-family:"Songti SC","SimSun",serif}
+.edge .txt{font-size:12px;letter-spacing:10px;color:var(--ink-3)}
+.edge .sq{width:26px;height:26px;background:var(--jade);color:#fbfcf7;display:flex;align-items:center;justify-content:center;font-size:14px;writing-mode:horizontal-tb;letter-spacing:0}
+.edge .dot{width:5px;height:5px;background:var(--cinnabar);transform:rotate(45deg)}
+
+/* ===== 仲夏水岸 Banner ===== */
+.hero{position:relative;color:var(--night-txt);border-bottom:3px solid var(--gold);padding:100px 0 94px;overflow:hidden;
+  background:radial-gradient(ellipse at 76% 32%,#2c6047 0%,#193c2b 46%,#0a1d13 100%);}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(7,22,14,.72) 0%,rgba(7,22,14,.3) 52%,rgba(7,22,14,0) 100%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 125%,rgba(0,0,0,.32),transparent 60%)}
+.hero .scenery{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.hero .inner{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:40px}
+.hero .left{max-width:700px}
+.hero .eyebrow{font-size:12px;letter-spacing:9px;color:var(--gold-2);margin-bottom:22px;display:flex;align-items:center;gap:12px}
+.hero .eyebrow::before{content:"";width:28px;height:2px;background:var(--gold)}
+.hero h1{font-size:70px;letter-spacing:20px;line-height:1.3;color:#f6f8ea;text-shadow:0 3px 24px rgba(0,0,0,.42)}
+.hero h1 .d{color:var(--gold-2)}
+.hero .en{margin-top:14px;font-size:11px;letter-spacing:6px;color:var(--night-3);text-transform:uppercase}
+.hero .desc{max-width:520px;margin-top:28px;font-size:14px;line-height:2.2;color:#c6dfcd}
+.hero .bar{width:190px;height:1px;background:rgba(226,240,226,.26);margin-top:30px;position:relative}
+.hero .bar::before{content:"";position:absolute;left:0;top:0;width:48px;height:2px;background:var(--gold)}
+.hero .bar::after{content:"";position:absolute;right:-4px;top:-3px;width:7px;height:7px;border:1px solid var(--gold);transform:rotate(45deg);background:var(--gold)}
+.hero .quote{margin-top:20px;font-size:13px;letter-spacing:3px;color:var(--gold-2)}
+.hero .vertical{writing-mode:vertical-rl;font-family:"Songti SC","SimSun",serif;font-size:15px;letter-spacing:10px;color:#c8ded0;height:250px;display:flex;align-items:center;gap:18px}
+.hero .vertical .stamp{align-self:flex-end;width:36px;height:36px;background:var(--cinnabar);color:#fff3e4;display:flex;align-items:center;justify-content:center;font-size:17px;letter-spacing:0;writing-mode:horizontal-tb;position:relative}
+.hero .vertical .stamp::after{content:"";position:absolute;inset:3px;border:1px solid rgba(255,243,228,.6)}
+.hero .vertical .lead{width:22px;height:46px;border:1px solid var(--gold);color:var(--gold-2);display:flex;align-items:center;justify-content:center;font-size:10px;writing-mode:vertical-rl;letter-spacing:2px}
+/* 水波荡漾 */
+.wave{position:absolute;z-index:2;left:0;bottom:-6px;width:200%;height:132px;pointer-events:none;animation:waveMove 11s linear infinite alternate}
+@keyframes waveMove{from{transform:translateX(-4%)}to{transform:translateX(0%)}}
+/* 粽叶飘落 */
+.leaf{position:absolute;z-index:3;width:11px;height:6px;border-radius:100% 0 100% 0;background:var(--bamboo);opacity:0;pointer-events:none}
+@keyframes leaffall{0%{opacity:0;transform:translate(0,-14px) rotate(0)}12%{opacity:.6}100%{opacity:0;transform:translate(-90px,520px) rotate(420deg)}}
+/* 龙舟滑入 */
+.boat-in{animation:boatIn 2.2s cubic-bezier(.2,.7,.25,1) both}
+@keyframes boatIn{from{opacity:0;transform:translateX(90px)}to{opacity:1;transform:none}}
+
+/* FX 动效带 */
+.fxbar{background:var(--night);border-bottom:1px solid var(--deep-line)}
+.fxbar .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
+.fxbar .lab{font-size:10px;letter-spacing:4px;color:var(--gold-2);border:1px solid rgba(226,193,124,.45);padding:3px 10px}
+.fxbar span{font-size:11px;letter-spacing:2px;color:#b7d3be;padding:3px 12px;border:1px solid rgba(226,240,226,.14);background:rgba(226,240,226,.04)}
+.fxbar span::before{content:"◇";color:var(--gold);margin-right:7px;font-size:9px}
+
+/* 区块通用 */
+section{padding:80px 0;position:relative}
+.intro{--accent:var(--jade);background:var(--paper-2);border-bottom:1px solid var(--line)}
+.customs{--accent:var(--cinnabar);background:var(--paper-warm);border-bottom:1px solid var(--line)}
+.zongzi{--accent:var(--jade-2);background:var(--paper);border-bottom:1px solid var(--line)}
+.race{--accent:var(--gold);background:var(--paper-2);border-bottom:1px solid var(--line)}
+.timeline{--accent:var(--jade);background:var(--paper-warm);border-bottom:1px solid var(--line)}
+.scrollsect{--accent:var(--cinnabar);background:var(--paper);border-bottom:1px solid var(--line)}
+.facts{--accent:var(--jade-2);background:var(--paper-2)}
+.sec-head{position:relative;text-align:left;margin-bottom:38px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.sec-head::after{content:"";position:absolute;left:0;bottom:-2px;width:78px;height:3px;background:var(--accent)}
+.sec-head .no{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:5px;color:var(--accent);margin-bottom:12px}
+.sec-head .no .sealno{width:23px;height:23px;background:var(--accent);color:#fbfcf7;display:flex;align-items:center;justify-content:center;font-family:"Songti SC","SimSun",serif;font-size:13px;letter-spacing:0}
+.sec-head h2{font-size:31px;letter-spacing:8px;color:var(--ink);display:inline-block}
+.sec-head h2 .tiny{font-size:11px;letter-spacing:2px;color:var(--ink-4);vertical-align:middle;margin-left:14px;font-family:"PingFang SC",sans-serif}
+.sec-head p{font-size:12px;letter-spacing:2px;color:var(--ink-3);margin-top:8px}
+.sec-head .side{position:absolute;right:0;bottom:16px;font-size:11px;letter-spacing:5px;color:var(--accent);opacity:.85;writing-mode:vertical-rl;height:auto;display:flex;align-items:center;gap:10px}
+.sec-head .side::before{content:"";width:1px;height:26px;background:var(--line)}
+.sec-head .side .rh{width:5px;height:5px;background:var(--accent);transform:rotate(45deg)}
+
+/* ① 由来：左图右文 */
+.intro-grid{display:grid;grid-template-columns:.94fr 1.06fr;gap:54px;align-items:start}
+.intro-art{height:340px;border:1px solid var(--line);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(155deg,#f4f7ec,#dae9dc)}
+.intro-art::before,.intro-art::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--jade);opacity:.7}
+.intro-art::before{top:9px;left:9px;border-right:none;border-bottom:none}
+.intro-art::after{bottom:9px;right:9px;border-left:none;border-top:none}
+.intro-art .cn2{position:absolute;top:9px;right:9px;width:18px;height:18px;border:2px solid var(--jade);border-left:none;border-bottom:none;opacity:.7}
+.intro-art .cn3{position:absolute;bottom:9px;left:9px;width:18px;height:18px;border:2px solid var(--jade);border-right:none;border-top:none;opacity:.7}
+.intro-art svg{width:100%;height:100%}
+.intro-art .art-cap{position:absolute;right:20px;top:22px;writing-mode:vertical-rl;font-family:"Songti SC","SimSun",serif;font-size:11px;letter-spacing:5px;color:var(--jade)}
+.intro-art .art-stamp{position:absolute;left:22px;bottom:22px;width:32px;height:32px;background:var(--cinnabar);color:#fff3e4;display:flex;align-items:center;justify-content:center;font-family:"Songti SC","SimSun",serif;font-size:16px;letter-spacing:0}
+.intro-text{position:relative;padding-top:6px}
+.intro-text::before{content:"午";position:absolute;right:-6px;top:-46px;font-family:"Songti SC","SimSun",serif;font-size:150px;line-height:1;color:var(--jade);opacity:.05;pointer-events:none}
+.intro-text h3{font-size:26px;letter-spacing:6px;color:var(--ink);margin-bottom:16px;display:flex;align-items:center;gap:14px}
+.intro-text h3::before{content:"";width:4px;height:27px;background:var(--jade)}
+.intro-text p{font-size:14px;line-height:2.25;text-indent:2em;margin-bottom:12px}
+.intro-text .poem{font-family:"Kaiti SC","KaiTi","SimSun",serif;font-size:14px;letter-spacing:3px;color:var(--jade);text-indent:0;margin:16px 0 4px;padding-left:14px;border-left:2px solid var(--cinnabar)}
+.intro-tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.intro-tags span{font-size:11px;letter-spacing:2px;padding:5px 13px;border:1px solid var(--line);background:var(--paper-2)}
+.intro-tags span::before{content:"";display:inline-block;width:4px;height:4px;background:var(--cinnabar);transform:rotate(45deg);margin-right:8px;vertical-align:middle}
+.intro-note{grid-column:1/-1;margin-top:26px;font-size:11px;letter-spacing:2px;color:var(--ink-4);text-align:center}
+
+/* ② 习俗卡片：三色题头 + 水波连接 */
+.customs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch;position:relative}
+.customs-grid::before{content:"";position:absolute;left:6%;right:6%;top:118px;height:1px;background:repeating-linear-gradient(90deg,var(--line) 0 9px,transparent 9px 18px);z-index:0}
+.ccard{background:var(--paper-2);border:1px solid var(--line);padding:0 22px 24px;position:relative;z-index:1;transition:transform .32s,border-color .32s,box-shadow .32s;box-shadow:0 6px 16px rgba(22,60,40,.05);display:flex;flex-direction:column}
+.ccard:hover{transform:translateY(-7px);border-color:var(--jade);box-shadow:0 18px 34px rgba(22,60,40,.16)}
+.ccard .hd{height:6px;margin:0 -22px 22px;background:var(--jade)}
+.ccard:nth-child(2) .hd{background:var(--cinnabar)}
+.ccard:nth-child(3) .hd{background:var(--gold)}
+.ccard .num{font-family:"Songti SC","SimSun",serif;font-size:34px;line-height:1;color:var(--jade);opacity:.24}
+.ccard:nth-child(2) .num{color:var(--cinnabar)}
+.ccard:nth-child(3) .num{color:var(--gold)}
+.ccard .icon{height:96px;display:flex;align-items:center;justify-content:center;margin:4px 0 12px}
+.ccard .icon svg{width:86px;height:86px}
+.ccard h3{font-size:20px;letter-spacing:4px;color:var(--ink);margin-bottom:8px}
+.ccard p{font-size:12px;line-height:1.9;color:var(--ink-3)}
+.ccard .tag{margin-top:14px;font-size:10px;letter-spacing:3px;color:var(--jade);border-top:1px dashed var(--line);padding-top:10px}
+.ccard:nth-child(2) .tag{color:var(--cinnabar)}
+.ccard:nth-child(3) .tag{color:var(--gold)}
+.ccard .corner{position:absolute;right:9px;top:14px;width:11px;height:11px;border-top:1px solid var(--gold);border-right:1px solid var(--gold);opacity:.7}
+
+/* ③ 粽子卡片 3D 翻面 */
+.zz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:920px;margin:0 auto}
+.zz{position:relative;background:none;border:0;padding:0;font-family:inherit;cursor:pointer;perspective:1000px;height:320px;display:block;width:100%;text-align:left}
+.zz-inner{position:absolute;top:0;left:0;right:0;bottom:0;width:auto;height:auto;transform-style:preserve-3d;transition:transform .78s cubic-bezier(.2,.7,.25,1)}
+.zz.flipped .zz-inner{transform:rotateX(180deg)}
+.zz-face{position:absolute;top:0;left:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;box-shadow:0 10px 24px rgba(22,60,40,.08)}
+.zz-front{background:linear-gradient(160deg,#f7faec,#e0ecdc)}
+.zz-front::before,.zz-front::after{content:"";position:absolute;width:16px;height:16px;border:2px solid var(--jade);opacity:.65}
+.zz-front::before{top:8px;left:8px;border-right:none;border-bottom:none}
+.zz-front::after{bottom:8px;right:8px;border-left:none;border-top:none}
+.zz-front .zz-pic{width:150px;height:150px;max-width:none;flex-shrink:0;object-fit:contain;margin-bottom:10px}
+.zz-front .zn{font-family:"Songti SC","SimSun",serif;font-size:24px;letter-spacing:6px;color:var(--ink)}
+.zz-front .zs{font-size:11px;letter-spacing:3px;color:var(--ink-3);margin-top:5px}
+.zz-pic-back{position:absolute;right:-14px;bottom:-14px;width:126px;height:126px;max-width:none;object-fit:contain;opacity:.15;filter:brightness(0) invert(1);pointer-events:none;z-index:0}
+.zz-back .bt,.zz-back .bd{position:relative;z-index:1}
+.zz-tip{position:absolute;bottom:14px;font-size:10px;letter-spacing:2px;color:var(--jade)}
+.zz-back{transform:rotateX(180deg);background:var(--jade);color:#f4f8ef;align-items:flex-start;justify-content:flex-start;text-align:left}
+.zz:nth-child(2) .zz-back{background:var(--cinnabar)}
+.zz:nth-child(3) .zz-back{background:#8a6a24}
+.zz-back .bt{font-family:"Songti SC","SimSun",serif;font-size:21px;letter-spacing:5px;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:10px;margin-bottom:14px;width:100%}
+.zz-back .bd{font-size:12.5px;line-height:2.05;color:rgba(255,255,255,.92)}
+.zz-back .bk{position:absolute;right:16px;bottom:14px;width:28px;height:28px;border:1px solid rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;font-family:"Songti SC","SimSun",serif;font-size:15px}
+.zz-note{text-align:center;font-size:11px;letter-spacing:2px;color:var(--ink-4);margin-top:24px}
+
+/* ④ 龙舟竞速 */
+.race-wrap{max-width:920px;margin:0 auto;border:1px solid var(--line);padding:30px 34px 28px;background:var(--paper-2);position:relative;box-shadow:0 12px 34px rgba(22,60,40,.07)}
+.race-wrap::before,.race-wrap::after{content:"";position:absolute;width:20px;height:20px;border:2px solid var(--gold);opacity:.7}
+.race-wrap::before{top:8px;left:8px;border-right:none;border-bottom:none}
+.race-wrap::after{bottom:8px;right:8px;border-left:none;border-top:none}
+.race-top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+.race-top .st{font-family:"Songti SC","SimSun",serif;font-size:15px;letter-spacing:3px;color:var(--ink)}
+.race-top .st b{font-size:22px;color:var(--cinnabar);font-weight:400;margin:0 4px}
+.race-top .btns{display:flex;gap:10px}
+.race-top button{padding:9px 22px;border:1px solid var(--jade);background:var(--jade);color:#fbfcf7;font-family:inherit;font-size:12px;letter-spacing:3px;cursor:pointer;transition:.25s;white-space:nowrap}
+.race-top button:hover:not(:disabled){background:var(--night-2);border-color:var(--night-2)}
+.race-top button:disabled{background:var(--ink-4);border-color:var(--ink-4);cursor:default}
+.race-top button.ghost{background:transparent;color:var(--ink-2);border-color:var(--line)}
+.race-top button.ghost:hover{background:var(--paper-warm);border-color:var(--jade);color:var(--jade)}
+.race-lane{position:relative;height:132px;border:1px solid var(--line);overflow:hidden;
+  background:linear-gradient(180deg,#eaf3e9 0%,#dcece1 58%,#cfe3d6 100%)}
+.race-lane::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(180deg,transparent 0 22px,rgba(47,106,78,.07) 22px 23px)}
+.race-lane .wavestr{position:absolute;left:0;right:0;bottom:14px;height:1px;background:rgba(47,106,78,.22)}
+.race-lane .wavestr.w2{bottom:30px;opacity:.6}
+.race-lane .wavestr.w3{bottom:46px;opacity:.35}
+.race-lane.splash::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 30% 78%,rgba(255,255,255,.85),transparent 46%);animation:splash .45s ease both}
+@keyframes splash{from{opacity:.9;transform:scale(.7)}to{opacity:0;transform:scale(1.35)}}
+.race-finish{position:absolute;right:6%;top:0;bottom:0;width:2px;background:repeating-linear-gradient(180deg,var(--cinnabar) 0 8px,#fff 8px 16px);z-index:2}
+.race-finish span{position:absolute;top:6px;left:-15px;font-size:10px;letter-spacing:2px;color:var(--cinnabar);writing-mode:vertical-rl;background:var(--paper-2);padding:3px 2px}
+.race-boat{position:absolute;left:4%;bottom:26px;width:104px;height:52px;z-index:3;transition:left .55s cubic-bezier(.2,.7,.25,1)}
+.race-boat svg{width:100%;height:100%;display:block;filter:drop-shadow(0 5px 6px rgba(20,60,40,.24))}
+.race-progress{height:7px;background:var(--line-soft);border-radius:4px;overflow:hidden;margin-top:18px}
+.race-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--jade),var(--gold),var(--cinnabar));transition:width .5s}
+.race-hint{font-size:11px;letter-spacing:2px;color:var(--ink-4);margin-top:10px}
+.race-banner{margin-top:16px;padding:13px 18px;border-left:3px solid var(--cinnabar);background:var(--paper-warm);font-family:"Kaiti SC","KaiTi","SimSun",serif;font-size:16px;letter-spacing:3px;color:var(--jade);min-height:0;opacity:0;max-height:0;overflow:hidden;transition:opacity .5s,max-height .5s}
+.race-banner.show{opacity:1;max-height:80px}
+
+/* ⑤ 一日习俗时间轴 */
+.tl-wrap{max-width:920px;margin:0 auto}
+.tl-track{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:0 10px}
+.tl-track::before{content:"";position:absolute;left:8%;right:8%;top:29px;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 16px)}
+.tl-node{background:none;border:0;padding:0;font-family:inherit;cursor:pointer;text-align:center;position:relative;z-index:1}
+.tl-node .dot{width:22px;height:22px;margin:18px auto 14px;border:2px solid var(--jade);background:var(--paper-2);border-radius:50%;position:relative;transition:.3s}
+.tl-node .dot::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--line);transition:.3s}
+.tl-node.on .dot{border-color:var(--cinnabar);transform:scale(1.18)}
+.tl-node.on .dot::after{background:var(--cinnabar)}
+.tl-node .tt{font-family:"Songti SC","SimSun",serif;font-size:16px;letter-spacing:3px;color:var(--ink);display:block}
+.tl-node .ts{font-size:10px;letter-spacing:2px;color:var(--ink-4);display:block;margin-top:3px}
+.tl-node.on .tt{color:var(--cinnabar)}
+.tl-panel{margin-top:32px;border:1px solid var(--line);background:var(--paper-2);padding:26px 30px;position:relative;box-shadow:0 10px 26px rgba(22,60,40,.06)}
+.tl-panel::before{content:"";position:absolute;top:-7px;left:12%;width:12px;height:12px;background:var(--paper-2);border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg)}
+.tl-panel.flip{animation:flipIn .5s ease both}
+@keyframes flipIn{from{opacity:.35;transform:translateY(8px)}to{opacity:1;transform:none}}
+.tl-panel .ptime{font-size:11px;letter-spacing:4px;color:var(--jade)}
+.tl-panel h3{font-size:23px;letter-spacing:5px;color:var(--ink);margin:8px 0 12px}
+.tl-panel p{font-size:13px;line-height:2.1;color:var(--ink-2)}
+.tl-tags{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.tl-tags span{font-size:10px;letter-spacing:2px;padding:4px 11px;border:1px solid var(--line);background:var(--paper-warm);color:var(--jade)}
+.tl-panel .pstamp{position:absolute;right:22px;top:22px;width:34px;height:34px;border:2px solid var(--cinnabar);color:var(--cinnabar);display:flex;align-items:center;justify-content:center;font-family:"Songti SC","SimSun",serif;font-size:17px;opacity:.72}
+
+/* ⑥ 楚辞竖排卷轴（纯静态） */
+.scroll-wrap{max-width:920px;margin:0 auto;display:flex;align-items:stretch;justify-content:center;gap:0}
+.scroll-axle{width:22px;background:linear-gradient(90deg,#7b5a34,#c39a44 35%,#8a6738 70%,#65492a);border-radius:3px;position:relative;flex:none;box-shadow:0 6px 14px rgba(60,40,20,.22)}
+.scroll-axle::before,.scroll-axle::after{content:"";position:absolute;left:-5px;right:-5px;height:13px;background:linear-gradient(90deg,#5d4225,#b98c46,#5d4225);border-radius:2px}
+.scroll-axle::before{top:-9px}.scroll-axle::after{bottom:-9px}
+.scroll-paper{flex:1;min-height:326px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,#fbf8ec,#f1ecd8 60%,#e9e2cb);
+  box-shadow:inset 0 0 44px rgba(150,120,60,.12)}
+.scroll-paper::before{content:"";position:absolute;inset:12px;border:1px solid rgba(160,130,70,.28);pointer-events:none}
+.scroll-verse{writing-mode:vertical-rl;direction:rtl;display:flex;align-items:flex-start;gap:26px;height:250px;font-family:"Kaiti SC","KaiTi","STKaiti","SimSun",serif}
+.scroll-verse .ln{font-size:26px;letter-spacing:14px;color:var(--ink);line-height:1.5}
+.scroll-verse .ln:first-child{color:var(--jade)}
+.scroll-sign{align-self:flex-end;display:flex;flex-direction:column;align-items:center;gap:14px;margin-left:6px}
+.scroll-sign .sg{writing-mode:vertical-rl;font-size:12px;letter-spacing:5px;color:var(--ink-3)}
+.scroll-sign .seal{width:38px;height:38px;background:var(--cinnabar);color:#fff3e4;display:flex;align-items:center;justify-content:center;font-family:"Songti SC","SimSun",serif;font-size:19px;writing-mode:horizontal-tb;position:relative;letter-spacing:0}
+.scroll-sign .seal::after{content:"";position:absolute;inset:3px;border:1px solid rgba(255,243,228,.6)}
+.scroll-cap{position:absolute;left:26px;top:24px;writing-mode:vertical-rl;font-size:10px;letter-spacing:4px;color:var(--ink-4)}
+.scroll-note{text-align:center;font-size:11px;letter-spacing:2px;color:var(--ink-4);margin-top:22px}
+
+/* ⑦ 数字冷知识卡（静态） */
+.fact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;max-width:960px;margin:0 auto}
+.fact{background:var(--paper-2);border:1px solid var(--line);padding:28px 20px 24px;position:relative;text-align:center;transition:transform .3s,border-color .3s,box-shadow .3s}
+.fact:hover{transform:translateY(-7px);border-color:var(--jade);box-shadow:0 16px 30px rgba(22,60,40,.13)}
+.fact::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--jade)}
+.fact:nth-child(2)::before{background:var(--cinnabar)}
+.fact:nth-child(3)::before{background:var(--gold)}
+.fact:nth-child(4)::before{background:var(--bamboo)}
+.fact .fn{font-family:"Songti SC","STSong","SimSun",serif;font-size:46px;line-height:1.1;color:var(--jade);letter-spacing:1px}
+.fact:nth-child(2) .fn{color:var(--cinnabar)}
+.fact:nth-child(3) .fn{color:var(--gold)}
+.fact:nth-child(4) .fn{color:#5c8a4c}
+.fact .ft{font-size:14px;letter-spacing:3px;color:var(--ink);margin-top:10px}
+.fact .fd{font-size:11px;line-height:1.9;color:var(--ink-3);margin-top:10px}
+.fact .fno{position:absolute;right:12px;top:12px;font-family:"Songti SC","SimSun",serif;font-size:11px;color:var(--ink-4)}
+.fact-note{text-align:center;font-size:11px;letter-spacing:2px;color:var(--ink-4);margin-top:24px}
+
+/* 页脚（深墨绿，与首页/春节/中秋呼应） */
+footer{border-top:3px solid var(--gold);background:radial-gradient(ellipse at 15% 0%,#1b3f2c,#0a1d13 72%);padding:56px 0 26px;position:relative;overflow:hidden;color:#c4dbc9}
+footer .wm{position:absolute;right:5%;top:10px;font-family:"Songti SC","SimSun",serif;font-size:170px;line-height:1;color:#fff;opacity:.04;pointer-events:none}
+.footer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;position:relative}
+footer h3{font-size:15px;letter-spacing:5px;color:#f2f6ec;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--deep-line);display:flex;align-items:center;gap:10px}
+footer h3::before{content:"";width:5px;height:5px;background:var(--gold);transform:rotate(45deg)}
+footer p{font-size:12px;line-height:2.1;letter-spacing:1px;color:#a5c3ad}
+.copyright{border-top:1px solid var(--deep-line);margin-top:38px;padding-top:18px;text-align:center;font-size:11px;letter-spacing:3px;color:#93b49c;position:relative}
+.copyright::before{content:"◆";color:var(--gold);font-size:8px;position:absolute;left:50%;top:-5px;transform:translateX(-50%);background:#122a1c;padding:0 10px}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,16px);background:var(--ink);color:var(--paper-2);padding:11px 24px;font-size:12px;letter-spacing:2px;opacity:0;pointer-events:none;transition:.3s;z-index:60;border-left:4px solid var(--gold)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* 动效 */
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0);transform-origin:left}to{transform:scaleX(1);transform-origin:left}}
+@keyframes ink{from{opacity:0;transform:scale(.86);filter:blur(6px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
+.hero .scenery{animation:ink 2s ease both}
+.hero .eyebrow{animation:fade .9s ease both}
+.hero h1{animation:fade 1.1s ease both}
+.hero .en{animation:fade 1.3s ease both}
+.hero .desc{animation:fade 1.5s ease both}
+.hero .bar{animation:grow 1.4s ease both}
+.hero .quote{animation:fade 1.7s ease both}
+.hero .vertical{animation:fade 1.8s ease both}
+.js .reveal{opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform .8s ease}
+.js .reveal.in{opacity:1;transform:none}
+
+@media(max-width:1100px){.edge{display:none}}
+@media(max-width:980px){
+  .customs-grid{grid-template-columns:repeat(2,1fr)}
+  .customs-grid::before{display:none}
+  .zz-grid{grid-template-columns:repeat(2,1fr)}
+  .fact-grid{grid-template-columns:repeat(2,1fr)}
+  .scroll-verse .ln{font-size:22px;letter-spacing:10px}
+}
+@media(max-width:860px){
+  .intro-grid,.customs-grid,.zz-grid,.fact-grid,.footer-grid{grid-template-columns:1fr}
+  .intro-art{margin-top:0;height:280px}
+  .hero .inner{flex-direction:column;align-items:flex-start}
+  .hero .vertical{display:none}
+  .hero h1{font-size:42px;letter-spacing:10px}
+  .nav .wrap{height:auto;padding:14px 20px;flex-direction:column;gap:10px}
+  .nav ul{flex-wrap:wrap;justify-content:center}
+  .sec-head .side{display:none}
+  section{padding:54px 0}
+  .wrap{padding:0 20px}
+  .brand .sub{display:none}
+  .race-wrap,.tl-panel{padding:24px 20px}
+  .tl-track{grid-template-columns:repeat(2,1fr);row-gap:22px}
+  .tl-track::before{display:none}
+  .tl-panel::before{display:none}
+  .race-top{flex-direction:column;align-items:flex-start}
+  .scroll-verse{height:210px;gap:16px}
+  .scroll-verse .ln{font-size:19px;letter-spacing:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="topline"></div>
+<div class="ticks" aria-hidden="true"><i></i><i class="major"></i><i></i><i></i><i class="major"></i><i></i><i></i><i class="major"></i><i></i><i></i><i class="major"></i><i></i><i></i><i class="major"></i><i></i></div>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="brand"><span class="seal">节</span>中华传统节日科普<span class="sub">岁时节令 · 礼俗相传</span></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">首页</a></li>
+        <li><a href="spring.html">春节</a></li>
+        <li><a href="midautumn.html">中秋</a></li>
+        <li><a class="on" href="#top">端午</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="edge" aria-hidden="true"><span class="txt">节分端午自谁言 · 万古传闻为屈原</span><span class="dot"></span><span class="sq">端</span></div>
+
+<main id="top">
+
+  <section class="hero">
+    <svg class="scenery" viewBox="0 0 1400 460" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <radialGradient id="sunGlow"><stop offset="0%" stop-color="#e2c17c" stop-opacity=".34"/><stop offset="55%" stop-color="#d1604a" stop-opacity=".12"/><stop offset="100%" stop-color="#d1604a" stop-opacity="0"/></radialGradient>
+        <linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a8cfb0" stop-opacity=".18"/><stop offset="100%" stop-color="#a8cfb0" stop-opacity="0"/></linearGradient>
+        <linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#cfe3cd" stop-opacity=".12"/><stop offset="100%" stop-color="#cfe3cd" stop-opacity="0"/></linearGradient>
+      </defs>
+      <!-- 仲夏暖日 -->
+      <circle cx="1052" cy="158" r="176" fill="url(#sunGlow)"/>
+      <circle cx="1052" cy="158" r="88" fill="#e8c98a" opacity=".86"/>
+      <circle cx="1052" cy="158" r="88" fill="none" stroke="#d1604a" stroke-width="1.6" opacity=".55"/>
+      <circle cx="1052" cy="158" r="108" fill="none" stroke="#e2c17c" stroke-width="1" opacity=".28"/>
+      <!-- 远山 -->
+      <path d="M0 330 L130 262 L222 308 L336 218 L452 296 L566 246 L688 324 L790 280 L910 336 L1030 268 L1150 318 L1270 256 L1400 326 L1400 460 L0 460 Z" fill="url(#hill1)" stroke="#a8cfb0" stroke-width="1" stroke-opacity=".2"/>
+      <path d="M0 380 L148 316 L258 366 L380 296 L508 360 L630 312 L752 374 L872 326 L992 380 L1118 316 L1242 368 L1360 322 L1400 340 L1400 460 L0 460 Z" fill="url(#hill2)"/>
+      <!-- 水波层 -->
+      <path d="M0 404 C160 382 240 424 380 400 S600 428 760 402 S1020 430 1180 404 S1340 422 1400 406" fill="none" stroke="#a8cfb0" stroke-width="1.2" opacity=".3"/>
+      <path d="M0 424 C180 402 260 442 400 420 S620 446 780 422 S1040 448 1200 424 S1350 440 1400 428" fill="none" stroke="#8fbb9c" stroke-width="1" opacity=".24"/>
+      <path d="M0 444 C170 424 270 458 410 440 S630 462 790 442 S1050 464 1210 442 S1360 456 1400 448" fill="none" stroke="#7fae8e" stroke-width="1" opacity=".2"/>
+      <!-- 龙舟 -->
+      <g class="boat-in" opacity=".9">
+        <path d="M700 372 C760 388 900 388 966 368 L950 400 C890 416 770 416 716 398 Z" fill="#8a3a26" stroke="#e2c17c" stroke-width="1.6"/>
+        <path d="M700 372 C680 360 672 342 678 330 C690 336 698 350 706 356" fill="#8a3a26" stroke="#e2c17c" stroke-width="1.6"/>
+        <path d="M678 330 C672 318 662 314 654 318 C660 306 674 304 684 312" fill="none" stroke="#e2c17c" stroke-width="1.6"/>
+        <circle cx="672" cy="324" r="2.4" fill="#e2c17c"/>
+        <path d="M966 368 C990 356 1002 340 998 328 C982 330 970 344 960 354" fill="#8a3a26" stroke="#e2c17c" stroke-width="1.6"/>
+        <g fill="#0e2419" opacity=".72">
+          <circle cx="760" cy="356" r="8"/><path d="M752 364 l16 0 -2 16 -12 0z"/>
+          <circle cx="812" cy="358" r="8"/><path d="M804 366 l16 0 -2 16 -12 0z"/>
+          <circle cx="864" cy="358" r="8"/><path d="M856 366 l16 0 -2 16 -12 0z"/>
+          <circle cx="914" cy="356" r="8"/><path d="M906 364 l16 0 -2 16 -12 0z"/>
+        </g>
+        <g stroke="#e2c17c" stroke-width="1.6" opacity=".85">
+          <path d="M752 376 l-22 26 M804 378 l-22 26 M856 378 l-22 26 M908 376 l-22 26"/>
+        </g>
+        <rect x="832" y="342" width="20" height="14" rx="2" fill="#e2c17c" opacity=".8"/>
+        <!-- 旗 -->
+        <path d="M836 342 v-42" stroke="#e2c17c" stroke-width="1.6"/>
+        <path d="M836 300 l34 8 -34 10z" fill="#d1604a"/>
+      </g>
+      <!-- 粽叶垂枝 -->
+      <g fill="none" stroke="#8fbb9c" stroke-width="1.7" opacity=".44">
+        <path d="M0 18 C70 66 106 130 118 206"/>
+        <path d="M46 76 C74 66 96 68 112 80 M46 76 C30 96 24 120 26 142"/>
+        <path d="M88 138 C112 130 132 134 146 148 M88 138 C74 160 70 184 74 204"/>
+      </g>
+      <g fill="#8fbb9c" opacity=".4">
+        <path d="M112 80 q26 -6 34 6 q-20 12 -34 -6z"/>
+        <path d="M26 142 q-22 12 -20 26 q22 -2 20 -26z"/>
+        <path d="M146 148 q26 -6 34 8 q-22 12 -34 -8z"/>
+        <path d="M74 204 q-22 12 -20 26 q22 -2 20 -26z"/>
+      </g>
+    </svg>
+
+    <svg class="wave" viewBox="0 0 2800 132" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M0 62 C140 34 280 90 420 62 S700 90 840 62 S1120 90 1260 62 S1540 90 1680 62 S1960 90 2100 62 S2380 90 2520 62 S2700 88 2800 68 L2800 132 L0 132 Z" fill="#8fbb9c" opacity=".1"/>
+      <path d="M0 88 C160 62 300 108 460 88 S740 112 900 88 S1180 112 1340 88 S1620 112 1780 88 S2060 112 2220 88 S2500 110 2660 90 S2760 104 2800 94 L2800 132 L0 132 Z" fill="#a8cfb0" opacity=".1"/>
+    </svg>
+
+    <span class="leaf" style="left:16%;top:-10px;animation:leaffall 13s linear infinite"></span>
+    <span class="leaf" style="left:34%;top:-10px;animation:leaffall 17s linear infinite 4s"></span>
+    <span class="leaf" style="left:62%;top:-10px;animation:leaffall 15s linear infinite 8s"></span>
+    <span class="leaf" style="left:84%;top:-10px;animation:leaffall 19s linear infinite 2s"></span>
+    <span class="leaf" style="left:47%;top:-10px;animation:leaffall 21s linear infinite 11s"></span>
+
+    <div class="wrap inner">
+      <div class="left">
+        <div class="eyebrow">中华传统节日科普 · 端 午</div>
+        <h1>龙舟<span class="d">竞渡</span></h1>
+        <div class="en">Dragon Boat Festival · the fifth day of the fifth lunar month</div>
+        <p class="desc">五月仲夏，粽叶裹香，鼓声击水。端午把对先贤的追念、对疫病的禳解与对丰收的祈愿，都划进了一艘龙舟里——这是中国人最清朗、也最有力气的一个节日。</p>
+        <div class="bar"></div>
+        <p class="quote kai">「 节分端午自谁言，万古传闻为屈原 」</p>
+      </div>
+      <div class="vertical"><span class="lead">引首</span>岁时节令 · 粽叶飘香<span class="stamp">端</span></div>
+    </div>
+  </section>
+
+  <div class="fxbar">
+    <div class="wrap">
+      <span class="lab">页面动效 FX</span>
+      <span>水波荡漾</span><span>粽叶飘落</span><span>龙舟滑入</span><span>标题渐显</span>
+    </div>
+  </div>
+
+  <section class="intro" id="intro">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="no"><span class="sealno">壹</span>01 · ORIGIN</span><h2>端午由来</h2><p>从龙舟竞渡到纪念屈原，一个节日如何承载两千年的家国情怀</p><span class="side"><span class="rh"></span>卷一 · 由来</span></div>
+      <div class="intro-grid">
+        <div class="intro-art reveal">
+          <span class="cn2"></span><span class="cn3"></span>
+          <span class="art-cap">汨罗江水 · 水墨小景</span>
+          <span class="art-stamp">屈</span>
+          <svg viewBox="0 0 380 340" xmlns="http://www.w3.org/2000/svg" aria-label="屈原与龙舟水墨插画">
+            <defs><linearGradient id="river" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#dcebe0"/><stop offset="100%" stop-color="#b9d6c4"/></linearGradient></defs>
+            <!-- 远山 -->
+            <path d="M0 168 L56 116 L104 154 L166 96 L224 152 L286 112 L340 158 L380 132 L380 200 L0 200 Z" fill="#a9c9b0" opacity=".32"/>
+            <path d="M0 190 L62 152 L120 186 L188 140 L250 182 L312 148 L380 184 L380 216 L0 216 Z" fill="#8fb89c" opacity=".24"/>
+            <!-- 江水 -->
+            <path d="M0 206 L380 206 L380 340 L0 340 Z" fill="url(#river)" opacity=".55"/>
+            <path d="M0 236 C60 224 100 248 160 236 S260 250 320 236 S366 246 380 240" fill="none" stroke="#6f9f83" stroke-width="1.1" opacity=".55"/>
+            <path d="M0 260 C70 248 110 272 176 260 S272 274 332 260 S370 270 380 266" fill="none" stroke="#6f9f83" stroke-width="1" opacity=".42"/>
+            <path d="M0 288 C64 276 116 298 182 286 S278 300 338 286 S372 296 380 292" fill="none" stroke="#7fae8e" stroke-width="1" opacity=".34"/>
+            <!-- 屈原立影 -->
+            <g opacity=".7" fill="none" stroke="#2f6a4e" stroke-width="1.8">
+              <path d="M108 196 q10 -12 20 0 l8 54 -36 0z"/>
+              <circle cx="118" cy="180" r="11"/>
+              <path d="M107 176 q11 -16 22 0 M118 164 v-8"/>
+              <path d="M100 210 l-14 30 M136 210 l14 28"/>
+            </g>
+            <!-- 龙舟 -->
+            <g opacity=".82">
+              <path d="M196 272 C240 282 316 282 356 268 L346 292 C300 304 232 304 204 290 Z" fill="#8a3a26" stroke="#c39a44" stroke-width="1.4"/>
+              <path d="M196 272 C182 262 178 248 184 238 C192 244 196 256 200 262" fill="#8a3a26" stroke="#c39a44" stroke-width="1.4"/>
+              <path d="M356 268 C370 258 378 246 374 236 C362 238 352 250 346 258" fill="#8a3a26" stroke="#c39a44" stroke-width="1.4"/>
+              <g stroke="#c39a44" stroke-width="1.4" opacity=".8"><path d="M228 280 l-16 20 M264 282 l-16 20 M300 282 l-16 20 M334 278 l-16 20"/></g>
+              <path d="M276 272 v-32" stroke="#c39a44" stroke-width="1.4"/>
+              <path d="M276 240 l24 6 -24 8z" fill="#b23a26"/>
+            </g>
+            <!-- 艾草 -->
+            <g fill="none" stroke="#4d8a61" stroke-width="1.4" opacity=".55">
+              <path d="M366 340 C356 300 352 268 356 236"/>
+              <path d="M358 292 q-18 -8 -22 -22 q18 0 22 22z M358 268 q18 -8 22 -22 q-18 0 -22 22z"/>
+            </g>
+            <text x="30" y="46" font-size="15" fill="#2f6a4e" font-family="SimSun,serif" letter-spacing="5" opacity=".75">五 月 五</text>
+          </svg>
+        </div>
+        <div class="intro-text reveal">
+          <h3>一节三名，一水千年</h3>
+          <p>端午在农历五月初五，古称「端阳」「重午」「天中」。仲夏之时阳气至盛、蚊虫始盛、疫病易起，先民以艾草、菖蒲、雄黄酒禳毒避疫，本是顺应天时的卫生节令。</p>
+          <p>后世又将这份慎终追远之情系于屈原：相传楚国诗人屈原于五月初五投汨罗江，渔民驾舟争救不得，遂以粽叶裹黍投水、击鼓竞渡以寄哀思。于是避疫的时令与怀人的气节相合，端午成为中国首个入选世界非遗的节日。</p>
+          <p class="poem">亦余心之所善兮，虽九死其犹未悔。</p>
+          <div class="intro-tags"><span>纪念屈原</span><span>避疫禳毒</span><span>龙舟竞渡</span><span>世界非遗</span></div>
+        </div>
+      </div>
+      <p class="intro-note">按定稿：本页无视频 / 音频展示区，全站仅首页设置影音预留框</p>
+    </div>
+  </section>
+
+  <section class="customs" id="customs">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="no"><span class="sealno">贰</span>02 · CUSTOMS</span><h2>传统习俗<span class="tiny">三色题头卡片 </span></h2><p>粽、舟、艾，三样最鲜明的端午符号</p><span class="side"><span class="rh"></span>卷二 · 习俗</span></div>
+      <div class="customs-grid">
+
+        <div class="ccard reveal"><span class="corner"></span>
+          <div class="hd"></div>
+          <div class="num">壹</div>
+          <div class="icon"><svg viewBox="0 0 86 86" xmlns="http://www.w3.org/2000/svg" aria-label="粽子线描">
+            <path d="M43 12 L72 62 L43 76 L14 62 Z" fill="#e5efdf" stroke="#2f6a4e" stroke-width="2"/>
+            <path d="M43 12 L43 76 M14 62 L72 62 M24 44 L62 44" fill="none" stroke="#7fa863" stroke-width="1.2"/>
+            <path d="M14 62 q29 12 58 0" fill="none" stroke="#c39a44" stroke-width="1.6"/>
+            <path d="M43 12 L30 30 M43 12 L56 30" fill="none" stroke="#2f6a4e" stroke-width="1.1" opacity=".6"/>
+          </svg></div>
+          <h3>吃粽子</h3><p>粽叶裹黍米，或以枣豆为甜、或以腌肉蛋黄为咸。南北风味各异，包裹的都是同一份投水寄哀的旧俗。</p>
+          <div class="tag">粽叶飘香 · 南北各味</div>
+        </div>
+
+        <div class="ccard reveal"><span class="corner"></span>
+          <div class="hd"></div>
+          <div class="num">贰</div>
+          <div class="icon"><svg viewBox="0 0 86 86" xmlns="http://www.w3.org/2000/svg" aria-label="龙舟线描">
+            <path d="M10 52 C28 60 60 60 76 50 L70 68 C52 76 26 76 14 66 Z" fill="#f3e3dc" stroke="#b23a26" stroke-width="2"/>
+            <path d="M10 52 C4 46 2 36 6 30 C12 34 14 42 16 46" fill="#f3e3dc" stroke="#b23a26" stroke-width="2"/>
+            <path d="M76 50 C84 44 86 36 82 30 C76 32 72 40 68 46" fill="#f3e3dc" stroke="#b23a26" stroke-width="2"/>
+            <path d="M26 58 l-8 14 M40 60 l-8 14 M54 60 l-8 14 M66 56 l-8 14" stroke="#c39a44" stroke-width="1.8"/>
+            <path d="M43 50 V20" stroke="#2f6a4e" stroke-width="1.8"/>
+            <path d="M43 20 l18 5 -18 6z" fill="#b23a26"/>
+            <circle cx="8" cy="30" r="1.8" fill="#c39a44"/>
+          </svg></div>
+          <h3>赛龙舟</h3><p>鼓声为令，众桨齐发。荆楚水乡的竞渡之俗，从救屈子的传说演为今日遍及南北的水上盛会。</p>
+          <div class="tag">击鼓竞渡 · 同心争先</div>
+        </div>
+
+        <div class="ccard reveal"><span class="corner"></span>
+          <div class="hd"></div>
+          <div class="num">叁</div>
+          <div class="icon"><svg viewBox="0 0 86 86" xmlns="http://www.w3.org/2000/svg" aria-label="艾草与菖蒲线描">
+            <path d="M43 78 C40 54 40 32 43 10" fill="none" stroke="#c39a44" stroke-width="2"/>
+            <path d="M42 56 q-20 -6 -26 -24 q20 0 26 24z M42 42 q20 -6 26 -24 q-20 0 -26 24z" fill="#e0ecdc" stroke="#2f6a4e" stroke-width="1.6"/>
+            <path d="M42 66 q-18 -4 -22 -18 q18 0 22 18z M42 28 q18 -4 22 -18 q-18 0 -22 18z" fill="#e0ecdc" stroke="#2f6a4e" stroke-width="1.6"/>
+            <path d="M24 78 q19 -8 38 0" fill="none" stroke="#b23a26" stroke-width="2"/>
+            <path d="M24 72 l38 0" stroke="#b23a26" stroke-width="1" opacity=".6"/>
+          </svg></div>
+          <h3>挂艾草</h3><p>门悬艾草与菖蒲，孩童系五彩绳、佩香囊，饮雄黄酒、贴五毒图——仲夏禳毒避疫的一整套旧法。</p>
+          <div class="tag">悬艾禳毒 · 五彩系福</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="zongzi" id="zongzi">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="no"><span class="sealno">叁</span>03 · ZONGZI</span><h2>粽子口味卡片<span class="tiny">简介·  3D 翻转</span></h2><p>三味粽子，翻过来看各自的馅料与来处</p><span class="side"><span class="rh"></span>卷三 · 粽香</span></div>
+      <div class="zz-grid">
+
+        <div class="zz" role="button" tabindex="0" aria-pressed="false" aria-label="甜粽，点击翻面">
+          <span class="zz-inner">
+            <span class="zz-face zz-front">
+              <img class="zz-pic" src="images/zongzi-sweet.svg" alt="甜粽插画：红枣豆沙为馅">
+              <span class="zn">甜 粽</span><span class="zs">北方常见 · 枣豆为馅</span>
+              <span class="zz-tip">点击翻面</span>
+            </span>
+            <span class="zz-face zz-back">
+              <img class="zz-pic-back" src="images/zongzi-sweet.svg" alt="甜粽馅料水印" aria-hidden="true">
+              <span class="bt">甜 粽</span>
+              <span class="bd">以芦苇叶或竹叶裹糯米，内嵌红枣、豆沙或蜜枣，蒸透后蘸白糖而食。清甜软糯，是华北、江南一带的传统做法。</span>
+              <span class="bk">甜</span>
+            </span>
+          </span>
+        </div>
+
+        <div class="zz" role="button" tabindex="0" aria-pressed="false" aria-label="咸粽，点击翻面">
+          <span class="zz-inner">
+            <span class="zz-face zz-front">
+              <img class="zz-pic" src="images/zongzi-salty.svg" alt="咸粽插画：五花肉咸蛋黄为馅">
+              <span class="zn">咸 粽</span><span class="zs">南方常见 · 肉蛋黄为馅</span>
+              <span class="zz-tip">点击翻面</span>
+            </span>
+            <span class="zz-face zz-back">
+              <img class="zz-pic-back" src="images/zongzi-salty.svg" alt="咸粽馅料水印" aria-hidden="true">
+              <span class="bt">咸 粽</span>
+              <span class="bd">酱油腌糯米，裹五花肉、咸蛋黄、香菇虾米，油润浓香。江南的蛋黄肉粽、岭南的裹蒸粽皆属此类，一只可抵一餐。</span>
+              <span class="bk">咸</span>
+            </span>
+          </span>
+        </div>
+
+        <div class="zz" role="button" tabindex="0" aria-pressed="false" aria-label="碱水粽，点击翻面">
+          <span class="zz-inner">
+            <span class="zz-face zz-front">
+              <img class="zz-pic" src="images/zongzi-alkaline.svg" alt="碱水粽插画：金黄本味蘸黄糖">
+              <span class="zn">碱水粽</span><span class="zs">古法本味 · 草木灰水浸米</span>
+              <span class="zz-tip">点击翻面</span>
+            </span>
+            <span class="zz-face zz-back">
+              <img class="zz-pic-back" src="images/zongzi-alkaline.svg" alt="碱水粽馅料水印" aria-hidden="true">
+              <span class="bt">碱水粽</span>
+              <span class="bd">以草木灰滤水浸糯米，不加馅料，煮后米色金黄、韧而不散。蘸黄糖或桂花蜜食之，是最接近「粽」之本形的古法。</span>
+              <span class="bk">碱</span>
+            </span>
+          </span>
+        </div>
+
+      </div>
+      <p class="zz-note">纯 CSS 3D 翻转 + 原生 JS 状态切换 · 无外部依赖（与春节红包 Y 轴翻转不同，此处走 X 轴）</p>
+    </div>
+  </section>
+
+  <section class="race" id="race">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="no"><span class="sealno">肆</span>04 · DRAGON BOAT</span><h2>龙舟竞速<span class="tiny"> 连点划桨 · 进度条竞渡</span></h2><p>鼓点起，桨下水面生风——连点划桨，把龙舟送到终点</p><span class="side"><span class="rh"></span>卷四 · 竞渡</span></div>
+      <div class="race-wrap reveal">
+        <div class="race-top">
+          <div class="st">已划 <b id="strokeNum">0</b> / 12 桨 · 抵达终点即揭端午祝语</div>
+          <div class="btns">
+            <button type="button" id="paddleBtn">划 桨 +1</button>
+            <button type="button" id="raceReset" class="ghost">再来一程</button>
+          </div>
+        </div>
+        <div class="race-lane" id="raceLane">
+          <span class="wavestr"></span><span class="wavestr w2"></span><span class="wavestr w3"></span>
+          <div class="race-finish"><span>终 点 · 夺 锦</span></div>
+          <div class="race-boat" id="raceBoat">
+            <svg viewBox="0 0 104 52" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M4 26 C24 34 76 34 96 24 L90 42 C66 50 30 50 10 40 Z" fill="#8a3a26" stroke="#e2c17c" stroke-width="1.6"/>
+              <path d="M4 26 C0 20 -2 12 2 8 C8 12 10 18 12 22" fill="#8a3a26" stroke="#e2c17c" stroke-width="1.6"/>
+              <path d="M96 24 C102 18 104 12 100 8 C94 10 90 16 86 22" fill="#8a3a26" stroke="#e2c17c" stroke-width="1.6"/>
+              <g stroke="#e2c17c" stroke-width="1.5"><path d="M28 32 l-10 12 M46 34 l-10 12 M64 34 l-10 12 M82 30 l-10 12"/></g>
+              <path d="M52 26 V6" stroke="#e2c17c" stroke-width="1.5"/>
+              <path d="M52 6 l16 4 -16 5z" fill="#d1604a"/>
+              <rect x="44" y="18" width="12" height="8" rx="1.5" fill="#e2c17c" opacity=".85"/>
+            </svg>
+          </div>
+        </div>
+        <div class="race-progress"><i id="raceProg"></i></div>
+        <div class="race-hint">点击「划桨 +1」推动龙舟前进 · 每次点击伴随水花动效 · 纯原生 JS，无后端</div>
+        <div class="race-banner" id="raceBanner"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="timeline" id="timeline">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="no"><span class="sealno">伍</span>05 · TIMELINE</span><h2>端午一日习俗时间轴<span class="tiny"> 节点联动解说</span></h2><p>从晨起到日暮，旧时人家怎样过完一个端午</p><span class="side"><span class="rh"></span>卷五 · 一日</span></div>
+      <div class="tl-wrap reveal">
+        <div class="tl-track" id="tlTrack">
+          <button class="tl-node on" type="button" aria-pressed="true"><span class="dot"></span><span class="tt">悬艾草</span><span class="ts">晨 · 卯时</span></button>
+          <button class="tl-node" type="button" aria-pressed="false"><span class="dot"></span><span class="tt">包粽子</span><span class="ts">午前 · 巳时</span></button>
+          <button class="tl-node" type="button" aria-pressed="false"><span class="dot"></span><span class="tt">系五彩绳</span><span class="ts">午后 · 未时</span></button>
+          <button class="tl-node" type="button" aria-pressed="false"><span class="dot"></span><span class="tt">赛龙舟</span><span class="ts">暮 · 申酉</span></button>
+        </div>
+        <div class="tl-panel" id="tlPanel">
+          <span class="pstamp">端</span>
+          <div class="ptime" id="tlTime">晨 · 卯时（约 5—7 时）</div>
+          <h3 id="tlTitle">悬艾草 · 禳毒避疫</h3>
+          <p id="tlDesc">天色初明，采带露的艾草与菖蒲束挂门楣，屋角洒雄黄酒。古人认为五月为「毒月」，借此驱虫避疫、护一家平安；孩童腕上系上五彩绳，须待端午后第一场雨才剪下投水。</p>
+          <div class="tl-tags" id="tlTags"><span>艾草</span><span>菖蒲</span><span>雄黄酒</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scrollsect" id="scroll">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="no"><span class="sealno">陆</span>06 · CHU CI</span><h2>楚辞名句竖排卷轴</h2><p>两行楚辞，收住一整页的鼓声与水气</p><span class="side"><span class="rh"></span>卷六 · 楚辞</span></div>
+      <div class="scroll-wrap reveal">
+        <div class="scroll-axle"></div>
+        <div class="scroll-paper">
+          <span class="scroll-cap">离骚遗韵 · 右起竖读</span>
+          <div class="scroll-verse">
+            <span class="ln">亦余心之所善兮</span>
+            <span class="ln">虽九死其犹未悔</span>
+            <span class="scroll-sign"><span class="sg">— 屈原《离骚》</span><span class="seal">屈</span></span>
+          </div>
+        </div>
+        <div class="scroll-axle"></div>
+      </div>
+      <p class="scroll-note">右起竖排 · 卷轴轴头 · 朱砂落款印 · 静态展示（与上方三处互动形成「动 → 静」的收尾节奏）</p>
+    </div>
+  </section>
+
+  <section class="facts" id="facts">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="no"><span class="sealno">柒</span>07 · FACTS</span><h2>端午数字冷知识</h2><p>四个数字，把这个节日的分量说清楚</p><span class="side"><span class="rh"></span>卷七 · 数说</span></div>
+      <div class="fact-grid reveal">
+        <div class="fact"><span class="fno">其一</span><span class="fn fact-num" data-num="2009">0</span><div class="ft">入选世界非遗</div><div class="fd">中国首个入选联合国教科文组织人类非物质文化遗产代表作名录的节日</div></div>
+        <div class="fact"><span class="fno">其二</span><span class="fn fact-num" data-num="20" data-suffix="+">0</span><div class="ft">节日别称</div><div class="fd">端阳、重午、天中、浴兰节、女儿节等，是别名最多的传统节日之一</div></div>
+        <div class="fact"><span class="fno">其三</span><span class="fn fact-num" data-num="2000" data-suffix="+">0</span><div class="ft">流传年数</div><div class="fd">源于先秦两汉的仲夏避疫礼俗，至今已延续两千余年</div></div>
+        <div class="fact"><span class="fno">其四</span><span class="fn fact-num" data-num="5" data-suffix="·5">0</span><div class="ft">农历重五</div><div class="fd">五月初五，月日同为五，故称「重五」，正日在此</div></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span class="wm" aria-hidden="true">端</span>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div><h3>关于本站</h3><p>中华传统节日科普<br>Web 前端期末考核作品 · 纯手搓布局</p></div>
+      <div><h3>制作人员</h3><p>姓名：菠萝<br>Web 前端期末考核 · 设计与制作</p></div>
+      <div><h3>联系方式</h3><p>邮箱：1585863919@qq.com<br>电话：17352012310</p></div>
+    </div>
+    <div class="copyright">© <span id="year">2026</span> 中华传统节日科普 · 版权所有</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  document.getElementById('year').textContent = new Date().getFullYear();
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 滚动淡入 + 数字入场 */
+  function countUp(el){
+    if(el.getAttribute('data-done')) return;
+    el.setAttribute('data-done','1');
+    var target = parseFloat(el.getAttribute('data-num'));
+    var suffix = el.getAttribute('data-suffix') || '';
+    if(reduced || !isFinite(target)){ el.textContent = target + suffix; return; }
+    var start = null, dur = 1100;
+    function step(ts){
+      if(start === null) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * e) + suffix;
+      if(p < 1) requestAnimationFrame(step);
+      else el.textContent = target + suffix;
+    }
+    requestAnimationFrame(step);
+  }
+  function activate(el){
+    el.classList.add('in');
+    el.querySelectorAll('.fact-num').forEach(countUp);
+  }
+  var els = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ activate(en.target); io.unobserve(en.target); }
+      });
+    },{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el,i){ el.style.transitionDelay = (i % 3) * 0.07 + 's'; io.observe(el); });
+  }else{ els.forEach(activate); }
+
+  /* toast */
+  var toast = document.getElementById('toast'), timer = null;
+  function showToast(msg){
+    toast.textContent = msg; toast.classList.add('show');
+    clearTimeout(timer); timer = setTimeout(function(){ toast.classList.remove('show'); }, 2600);
+  }
+
+  /* ③ 粽子卡片：点击 3D 翻面 */
+  document.querySelectorAll('.zz').forEach(function(b){
+    b.addEventListener('click', function(){
+      var open = b.classList.toggle('flipped');
+      b.setAttribute('aria-pressed', open ? 'true' : 'false');
+      b.querySelector('.zz-tip').textContent = open ? '点击翻回' : '点击翻面';
+    });
+  });
+
+  /* ④ 龙舟竞速：连点划桨 + 进度条 */
+  var GOAL = 12, strokes = 0, running = true;
+  var boat = document.getElementById('raceBoat'),
+      prog = document.getElementById('raceProg'),
+      sNum = document.getElementById('strokeNum'),
+      pBtn = document.getElementById('paddleBtn'),
+      rBtn = document.getElementById('raceReset'),
+      lane = document.getElementById('raceLane'),
+      banner = document.getElementById('raceBanner');
+  function renderRace(){
+    var p = Math.min(1, strokes / GOAL);
+    boat.style.left = (4 + p * 84) + '%';
+    prog.style.width = (p * 100) + '%';
+    sNum.textContent = strokes;
+  }
+  function finishRace(){
+    running = false;
+    pBtn.disabled = true; pBtn.textContent = '已 抵 终 点';
+    banner.textContent = '龙舟夺锦 · 端午安康！愿百病不侵、岁岁顺遂。';
+    banner.classList.add('show');
+    showToast('龙舟抵达终点 · 端午安康！');
+  }
+  pBtn.addEventListener('click', function(){
+    if(!running) return;
+    strokes++;
+    renderRace();
+    if(!reduced){
+      lane.classList.remove('splash'); void lane.offsetWidth; lane.classList.add('splash');
+    }
+    if(strokes >= GOAL) finishRace();
+  });
+  rBtn.addEventListener('click', function(){
+    strokes = 0; running = true;
+    pBtn.disabled = false; pBtn.textContent = '划 桨 +1';
+    banner.textContent = '';
+    banner.classList.remove('show');
+    lane.classList.remove('splash');
+    renderRace();
+    showToast('新的一程，重新击桨');
+  });
+  renderRace();
+
+  /* ⑤ 一日时间轴：点击节点联动解说 */
+  var tlData = [
+    {time:'晨 · 卯时（约 5—7 时）', title:'悬艾草 · 禳毒避疫',
+     desc:'天色初明，采带露的艾草与菖蒲束挂门楣，屋角洒雄黄酒。古人认为五月为「毒月」，借此驱虫避疫、护一家平安；孩童腕上系五彩绳，须待端午后第一场雨才剪下投水。',
+     tags:['艾草','菖蒲','雄黄酒']},
+    {time:'午前 · 巳时（约 9—11 时）', title:'包粽子 · 裹黍投江',
+     desc:'浸米、洗叶、折角、扎线，全家围坐包粽。粽叶裹黍本为投水祭屈子的古俗，后来成了端午最家常的味道；甜咸之别，也正好照见南北风物。',
+     tags:['粽叶','糯米','咸甜之争']},
+    {time:'午后 · 未时（约 13—15 时）', title:'系五彩绳 · 佩香囊',
+     desc:'以青红白黑黄五色丝线系于孩童腕间，缝朱砂、丁香、艾叶入绸为香囊，佩之避疫。午时取水、画「王」字于额，也是这一日的旧例。',
+     tags:['五彩绳','香囊','午时水']},
+    {time:'暮 · 申酉（约 15—19 时）', title:'赛龙舟 · 击鼓夺锦',
+     desc:'江面鼓声骤起，数十舟并列竞发，桨起桨落水花齐飞。岸上人声如潮，胜者夺锦。竞渡从救屈子的传说，演为一地一年最盛的水上盛会。',
+     tags:['鼓手','竞渡','夺锦']}
+  ];
+  var nodes = document.querySelectorAll('.tl-node'),
+      tlPanel = document.getElementById('tlPanel'),
+      tlTime = document.getElementById('tlTime'),
+      tlTitle = document.getElementById('tlTitle'),
+      tlDesc = document.getElementById('tlDesc'),
+      tlTags = document.getElementById('tlTags');
+  function selectTl(i){
+    nodes.forEach(function(n,j){
+      var on = i === j;
+      n.classList.toggle('on', on);
+      n.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var d = tlData[i];
+    tlTime.textContent = d.time;
+    tlTitle.textContent = d.title;
+    tlDesc.textContent = d.desc;
+    tlTags.textContent = '';
+    d.tags.forEach(function(t){
+      var s = document.createElement('span'); s.textContent = t; tlTags.appendChild(s);
+    });
+    if(!reduced){
+      tlPanel.classList.remove('flip'); void tlPanel.offsetWidth; tlPanel.classList.add('flip');
+    }
+  }
+  nodes.forEach(function(n,i){ n.addEventListener('click', function(){ selectTl(i); }); });
+  selectTl(0);
+})();
+</script>
+
+</body>
+</html>
